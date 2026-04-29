@@ -1,0 +1,18 @@
+{
+  "version": "phase0.prerequisite_graph.v1",
+  "edges": [
+    {
+      "prereq_dish_id": "dish_foundation_example",
+      "dependent_dish_id": "dish_advanced_example",
+      "rationale": "Synthetic example showing a prerequisite edge."
+    }
+  ],
+  "findings": [
+    {
+      "finding_type": "ok",
+      "severity": "low",
+      "dish_ids": ["dish_foundation_example", "dish_advanced_example"],
+      "message": "Synthetic example showing the graph review output shape."
+    }
+  ]
+}

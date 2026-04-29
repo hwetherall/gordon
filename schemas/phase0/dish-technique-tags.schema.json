@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gordon.local/schemas/phase0/dish-technique-tags.schema.json",
+  "title": "Dish Technique Tags",
+  "type": "object",
+  "required": ["version", "model", "tags"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "phase0.dish_technique_tags.v1"
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dish_id", "technique_id", "centrality", "confidence", "model", "rationale"],
+        "additionalProperties": false,
+        "properties": {
+          "dish_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "technique_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "centrality": {
+            "type": "string",
+            "enum": ["primary", "secondary", "supporting"]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "model": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

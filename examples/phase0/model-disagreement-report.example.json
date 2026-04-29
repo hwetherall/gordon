@@ -1,0 +1,15 @@
+{
+  "version": "phase0.model_disagreement_report.v1",
+  "models_compared": ["example-model-a", "example-model-b"],
+  "disagreements": [
+    {
+      "dish_id": "dish_example",
+      "technique_id": "technique_example",
+      "issue_type": "centrality_mismatch",
+      "severity": "medium",
+      "model_a_value": "primary",
+      "model_b_value": "secondary",
+      "review_reason": "Synthetic example showing a centrality mismatch."
+    }
+  ]
+}

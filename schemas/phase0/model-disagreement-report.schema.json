@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gordon.local/schemas/phase0/model-disagreement-report.schema.json",
+  "title": "Model Disagreement Report",
+  "type": "object",
+  "required": ["version", "models_compared", "disagreements"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "phase0.model_disagreement_report.v1"
+    },
+    "models_compared": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "disagreements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dish_id", "technique_id", "issue_type", "severity", "model_a_value", "model_b_value", "review_reason"],
+        "additionalProperties": false,
+        "properties": {
+          "dish_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "technique_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "issue_type": {
+            "type": "string",
+            "enum": ["missing_tag", "extra_tag", "centrality_mismatch", "confidence_gap"]
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["low", "medium", "high"]
+          },
+          "model_a_value": {
+            "type": "string"
+          },
+          "model_b_value": {
+            "type": "string"
+          },
+          "review_reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

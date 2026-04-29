@@ -1,0 +1,14 @@
+{
+  "version": "phase0.dish_technique_tags.v1",
+  "model": "example-model",
+  "tags": [
+    {
+      "dish_id": "dish_example",
+      "technique_id": "technique_example",
+      "centrality": "primary",
+      "confidence": 0.82,
+      "model": "example-model",
+      "rationale": "Synthetic example showing the required tag shape."
+    }
+  ]
+}

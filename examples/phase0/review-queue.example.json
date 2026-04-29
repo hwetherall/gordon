@@ -1,0 +1,12 @@
+{
+  "version": "phase0.review_queue.v1",
+  "items": [
+    {
+      "dish_id": "dish_example",
+      "technique_id": "technique_example",
+      "reason": "Synthetic example showing a review item.",
+      "priority": "medium",
+      "source": "low_confidence"
+    }
+  ]
+}

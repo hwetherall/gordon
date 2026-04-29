@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gordon.local/schemas/phase0/prerequisite-graph.schema.json",
+  "title": "Prerequisite Graph Review",
+  "type": "object",
+  "required": ["version", "edges", "findings"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "phase0.prerequisite_graph.v1"
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["prereq_dish_id", "dependent_dish_id", "rationale"],
+        "additionalProperties": false,
+        "properties": {
+          "prereq_dish_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dependent_dish_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["finding_type", "severity", "dish_ids", "message"],
+        "additionalProperties": false,
+        "properties": {
+          "finding_type": {
+            "type": "string",
+            "enum": ["cycle", "dead_end", "difficulty_jump", "missing_rationale", "ok"]
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["low", "medium", "high"]
+          },
+          "dish_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

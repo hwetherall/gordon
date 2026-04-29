@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gordon.local/schemas/phase0/review-queue.schema.json",
+  "title": "Phase 0 Review Queue",
+  "type": "object",
+  "required": ["version", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "phase0.review_queue.v1"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dish_id", "reason", "priority", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "dish_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "technique_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "priority": {
+            "type": "string",
+            "enum": ["low", "medium", "high"]
+          },
+          "source": {
+            "type": "string",
+            "enum": ["low_confidence", "model_disagreement", "dessert_review", "manual"]
+          }
+        }
+      }
+    }
+  }
+}
